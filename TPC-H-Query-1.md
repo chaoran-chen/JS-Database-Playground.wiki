@@ -1,6 +1,6 @@
 # TPC-H Query 1
 
-### SQL:
+### SQL
 ``` SQL
 select
 	l_returnflag,
