@@ -27,43 +27,43 @@ order by
 limit 10
 ```
 
-### Generated Code by [f680b4b](../commit/f680b4b279c1709051ef7cc1b878dcbc7083f85b)
+### Generated Code by [17d31d1](../commit/f680b4b279c1709051ef7cc1b878dcbc7083f85b)
 ``` JavaScript
-var pppllp_table, pppllp_i, pppllp_col_c_mktsegment, customer___c_mktsegment, pppllp_col_c_custkey, customer___c_custkey, ppplrp_table, ppplrp_i, ppplrp_col_o_orderdate, orders___o_orderdate, ppplrp_col_o_custkey, orders___o_custkey, ppplrp_col_o_orderkey, orders___o_orderkey, ppplrp_col_o_shippriority, orders___o_shippriority, pppl_map, pppl_leftTuple, ppprp_table, ppprp_i, ppprp_col_l_orderkey, lineitem___l_orderkey, ppprp_col_l_extendedprice, lineitem___l_extendedprice, ppprp_col_l_discount, lineitem___l_discount, ppprp_col_l_shipdate, lineitem___l_shipdate, ppp_map, ppp_leftTuple, pp_map, pp_key, pp_group, pp_i, pp_values, pp_iter, pp_tuple, pp_tupleKey, pp_tupleValue, revenue, p_tuples, p_i, value, numberResults;
+var ppppllp_table, ppppllp_i, ppppllp_col_c_mktsegment, customer___c_mktsegment, ppppllp_col_c_custkey, customer___c_custkey, pppplrp_table, pppplrp_i, pppplrp_col_o_orderdate, orders___o_orderdate, pppplrp_col_o_custkey, orders___o_custkey, pppplrp_col_o_orderkey, orders___o_orderkey, pppplrp_col_o_shippriority, orders___o_shippriority, ppppl_map, ppppl_leftTuple, pppprp_table, pppprp_i, pppprp_col_l_orderkey, lineitem___l_orderkey, pppprp_col_l_extendedprice, lineitem___l_extendedprice, pppprp_col_l_discount, lineitem___l_discount, pppprp_col_l_shipdate, lineitem___l_shipdate, pppp_map, pppp_leftTuple, revenue_calc, pp_map, pp_key, pp_group, pp_i, pp_values, pp_iter, pp_tuple, pp_tupleKey, pp_tupleValue, revenue, p_tuples, p_i, value, numberResults;
 numberResults = 0;
 p_tuples = [];
 pp_map = lf.structs.map.create();
-ppp_map = lf.structs.map.create();
-pppl_map = lf.structs.map.create();
-pppllp_table = this.store.getTables().get('customer');
-pppllp_col_c_mktsegment = pppllp_table.getColumns().get('c_mktsegment');
-pppllp_col_c_custkey = pppllp_table.getColumns().get('c_custkey');
-for (pppllp_i = 0; pppllp_i < pppllp_table.size(); pppllp_i++) {
-    customer___c_mktsegment = pppllp_col_c_mktsegment[pppllp_i];
-    customer___c_custkey = pppllp_col_c_custkey.get(pppllp_i);
+pppp_map = lf.structs.map.create();
+ppppl_map = lf.structs.map.create();
+ppppllp_table = this.store.getTables().get('customer');
+ppppllp_col_c_mktsegment = ppppllp_table.getColumns().get('c_mktsegment');
+ppppllp_col_c_custkey = ppppllp_table.getColumns().get('c_custkey');
+for (ppppllp_i = 0; ppppllp_i < ppppllp_table.size(); ppppllp_i++) {
+    customer___c_mktsegment = ppppllp_col_c_mktsegment[ppppllp_i];
+    customer___c_custkey = ppppllp_col_c_custkey.get(ppppllp_i);
     if (customer___c_mktsegment === 'BUILDING') {
-        pppl_map.set('' + customer___c_custkey, {
+        ppppl_map.set('' + customer___c_custkey, {
             customer___c_mktsegment: customer___c_mktsegment,
             customer___c_custkey: customer___c_custkey
         });
     }
 }
-ppplrp_table = this.store.getTables().get('orders');
-ppplrp_col_o_orderdate = ppplrp_table.getColumns().get('o_orderdate');
-ppplrp_col_o_custkey = ppplrp_table.getColumns().get('o_custkey');
-ppplrp_col_o_orderkey = ppplrp_table.getColumns().get('o_orderkey');
-ppplrp_col_o_shippriority = ppplrp_table.getColumns().get('o_shippriority');
-for (ppplrp_i = 0; ppplrp_i < ppplrp_table.size(); ppplrp_i++) {
-    orders___o_orderdate = ppplrp_col_o_orderdate.get(ppplrp_i);
-    orders___o_custkey = ppplrp_col_o_custkey.get(ppplrp_i);
-    orders___o_orderkey = ppplrp_col_o_orderkey.get(ppplrp_i);
-    orders___o_shippriority = ppplrp_col_o_shippriority.get(ppplrp_i);
+pppplrp_table = this.store.getTables().get('orders');
+pppplrp_col_o_orderdate = pppplrp_table.getColumns().get('o_orderdate');
+pppplrp_col_o_custkey = pppplrp_table.getColumns().get('o_custkey');
+pppplrp_col_o_orderkey = pppplrp_table.getColumns().get('o_orderkey');
+pppplrp_col_o_shippriority = pppplrp_table.getColumns().get('o_shippriority');
+for (pppplrp_i = 0; pppplrp_i < pppplrp_table.size(); pppplrp_i++) {
+    orders___o_orderdate = pppplrp_col_o_orderdate.get(pppplrp_i);
+    orders___o_custkey = pppplrp_col_o_custkey.get(pppplrp_i);
+    orders___o_orderkey = pppplrp_col_o_orderkey.get(pppplrp_i);
+    orders___o_shippriority = pppplrp_col_o_shippriority.get(pppplrp_i);
     if (orders___o_orderdate < 795225600000) {
-        pppl_leftTuple = pppl_map.get('' + orders___o_custkey);
-        if (pppl_leftTuple !== undefined) {
-            customer___c_mktsegment = pppl_leftTuple.customer___c_mktsegment;
-            customer___c_custkey = pppl_leftTuple.customer___c_custkey;
-            ppp_map.set('' + orders___o_orderkey, {
+        ppppl_leftTuple = ppppl_map.get('' + orders___o_custkey);
+        if (ppppl_leftTuple !== undefined) {
+            customer___c_mktsegment = ppppl_leftTuple.customer___c_mktsegment;
+            customer___c_custkey = ppppl_leftTuple.customer___c_custkey;
+            pppp_map.set('' + orders___o_orderkey, {
                 customer___c_mktsegment: customer___c_mktsegment,
                 customer___c_custkey: customer___c_custkey,
                 orders___o_orderdate: orders___o_orderdate,
@@ -74,34 +74,35 @@ for (ppplrp_i = 0; ppplrp_i < ppplrp_table.size(); ppplrp_i++) {
         }
     }
 }
-ppprp_table = this.store.getTables().get('lineitem');
-ppprp_col_l_orderkey = ppprp_table.getColumns().get('l_orderkey');
-ppprp_col_l_extendedprice = ppprp_table.getColumns().get('l_extendedprice');
-ppprp_col_l_discount = ppprp_table.getColumns().get('l_discount');
-ppprp_col_l_shipdate = ppprp_table.getColumns().get('l_shipdate');
-for (ppprp_i = 0; ppprp_i < ppprp_table.size(); ppprp_i++) {
-    lineitem___l_orderkey = ppprp_col_l_orderkey.get(ppprp_i);
-    lineitem___l_extendedprice = ppprp_col_l_extendedprice.get(ppprp_i);
-    lineitem___l_discount = ppprp_col_l_discount.get(ppprp_i);
-    lineitem___l_shipdate = ppprp_col_l_shipdate.get(ppprp_i);
+pppprp_table = this.store.getTables().get('lineitem');
+pppprp_col_l_orderkey = pppprp_table.getColumns().get('l_orderkey');
+pppprp_col_l_extendedprice = pppprp_table.getColumns().get('l_extendedprice');
+pppprp_col_l_discount = pppprp_table.getColumns().get('l_discount');
+pppprp_col_l_shipdate = pppprp_table.getColumns().get('l_shipdate');
+for (pppprp_i = 0; pppprp_i < pppprp_table.size(); pppprp_i++) {
+    lineitem___l_orderkey = pppprp_col_l_orderkey.get(pppprp_i);
+    lineitem___l_extendedprice = pppprp_col_l_extendedprice.get(pppprp_i);
+    lineitem___l_discount = pppprp_col_l_discount.get(pppprp_i);
+    lineitem___l_shipdate = pppprp_col_l_shipdate.get(pppprp_i);
     if (lineitem___l_shipdate > 795225600000) {
-        ppp_leftTuple = ppp_map.get('' + lineitem___l_orderkey);
-        if (ppp_leftTuple !== undefined) {
-            customer___c_mktsegment = ppp_leftTuple.customer___c_mktsegment;
-            customer___c_custkey = ppp_leftTuple.customer___c_custkey;
-            orders___o_orderdate = ppp_leftTuple.orders___o_orderdate;
-            orders___o_custkey = ppp_leftTuple.orders___o_custkey;
-            orders___o_orderkey = ppp_leftTuple.orders___o_orderkey;
-            orders___o_shippriority = ppp_leftTuple.orders___o_shippriority;
+        pppp_leftTuple = pppp_map.get('' + lineitem___l_orderkey);
+        if (pppp_leftTuple !== undefined) {
+            customer___c_mktsegment = pppp_leftTuple.customer___c_mktsegment;
+            customer___c_custkey = pppp_leftTuple.customer___c_custkey;
+            orders___o_orderdate = pppp_leftTuple.orders___o_orderdate;
+            orders___o_custkey = pppp_leftTuple.orders___o_custkey;
+            orders___o_orderkey = pppp_leftTuple.orders___o_orderkey;
+            orders___o_shippriority = pppp_leftTuple.orders___o_shippriority;
+            revenue_calc = lineitem___l_extendedprice * (1 - lineitem___l_discount);
             pp_key = '' + lineitem___l_orderkey + '+++' + orders___o_orderdate + '+++' + orders___o_shippriority;
             if (!pp_map.get(pp_key)) {
                 pp_map.set(pp_key, {});
             }
             pp_group = pp_map.get(pp_key);
             if (pp_group.revenue === undefined) {
-                pp_group.revenue = lineitem___l_extendedprice * (1 - lineitem___l_discount);
+                pp_group.revenue = revenue_calc;
             } else {
-                pp_group.revenue = pp_group.revenue + lineitem___l_extendedprice * (1 - lineitem___l_discount);
+                pp_group.revenue = pp_group.revenue + revenue_calc;
             }
         }
     }

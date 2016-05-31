@@ -28,53 +28,53 @@ order by
         revenue desc
 ```
 
-### Generated Code by [f680b4b](../commit/f680b4b279c1709051ef7cc1b878dcbc7083f85b)
+### Generated Code by [17d31d1](../commit/f680b4b279c1709051ef7cc1b878dcbc7083f85b)
 ``` JavaScript
-var pppl_table, pppl_i, pppl_col_s_suppkey, supplier___s_suppkey, pppl_col_s_nationkey, supplier___s_nationkey, ppprllllp_table, ppprllllp_i, ppprllllp_col_r_name, region___r_name, ppprllllp_col_r_regionkey, region___r_regionkey, ppprlllr_table, ppprlllr_i, ppprlllr_col_n_name, nation___n_name, ppprlllr_col_n_regionkey, nation___n_regionkey, ppprlllr_col_n_nationkey, nation___n_nationkey, ppprlll_map, ppprlll_leftTuple, ppprllr_table, ppprllr_i, ppprllr_col_c_nationkey, customer___c_nationkey, ppprllr_col_c_custkey, customer___c_custkey, ppprll_map, ppprll_leftTuple, ppprlrp_table, ppprlrp_i, ppprlrp_col_o_custkey, orders___o_custkey, ppprlrp_col_o_orderkey, orders___o_orderkey, ppprlrp_col_o_orderdate, orders___o_orderdate, ppprl_map, ppprl_leftTuple, ppprr_table, ppprr_i, ppprr_col_l_orderkey, lineitem___l_orderkey, ppprr_col_l_extendedprice, lineitem___l_extendedprice, ppprr_col_l_discount, lineitem___l_discount, ppprr_col_l_suppkey, lineitem___l_suppkey, pppr_map, pppr_leftTuple, ppp_map, ppp_leftTuple, pp_map, pp_key, pp_group, pp_i, pp_values, pp_iter, pp_tuple, pp_tupleKey, pp_tupleValue, revenue, p_tuples, p_i, value;
+var ppppl_table, ppppl_i, ppppl_col_s_suppkey, supplier___s_suppkey, ppppl_col_s_nationkey, supplier___s_nationkey, pppprllllp_table, pppprllllp_i, pppprllllp_col_r_name, region___r_name, pppprllllp_col_r_regionkey, region___r_regionkey, pppprlllr_table, pppprlllr_i, pppprlllr_col_n_name, nation___n_name, pppprlllr_col_n_regionkey, nation___n_regionkey, pppprlllr_col_n_nationkey, nation___n_nationkey, pppprlll_map, pppprlll_leftTuple, pppprllr_table, pppprllr_i, pppprllr_col_c_nationkey, customer___c_nationkey, pppprllr_col_c_custkey, customer___c_custkey, pppprll_map, pppprll_leftTuple, pppprlrp_table, pppprlrp_i, pppprlrp_col_o_custkey, orders___o_custkey, pppprlrp_col_o_orderkey, orders___o_orderkey, pppprlrp_col_o_orderdate, orders___o_orderdate, pppprl_map, pppprl_leftTuple, pppprr_table, pppprr_i, pppprr_col_l_orderkey, lineitem___l_orderkey, pppprr_col_l_extendedprice, lineitem___l_extendedprice, pppprr_col_l_discount, lineitem___l_discount, pppprr_col_l_suppkey, lineitem___l_suppkey, ppppr_map, ppppr_leftTuple, pppp_map, pppp_leftTuple, revenue_calc, pp_map, pp_key, pp_group, pp_i, pp_values, pp_iter, pp_tuple, pp_tupleKey, pp_tupleValue, revenue, p_tuples, p_i, value;
 p_tuples = [];
 pp_map = lf.structs.map.create();
-ppp_map = lf.structs.map.create();
-pppl_table = this.store.getTables().get('supplier');
-pppl_col_s_suppkey = pppl_table.getColumns().get('s_suppkey');
-pppl_col_s_nationkey = pppl_table.getColumns().get('s_nationkey');
-for (pppl_i = 0; pppl_i < pppl_table.size(); pppl_i++) {
-    supplier___s_suppkey = pppl_col_s_suppkey.get(pppl_i);
-    supplier___s_nationkey = pppl_col_s_nationkey.get(pppl_i);
-    ppp_map.set('' + supplier___s_suppkey + '+++' + supplier___s_nationkey + '+++' + supplier___s_nationkey, {
+pppp_map = lf.structs.map.create();
+ppppl_table = this.store.getTables().get('supplier');
+ppppl_col_s_suppkey = ppppl_table.getColumns().get('s_suppkey');
+ppppl_col_s_nationkey = ppppl_table.getColumns().get('s_nationkey');
+for (ppppl_i = 0; ppppl_i < ppppl_table.size(); ppppl_i++) {
+    supplier___s_suppkey = ppppl_col_s_suppkey.get(ppppl_i);
+    supplier___s_nationkey = ppppl_col_s_nationkey.get(ppppl_i);
+    pppp_map.set('' + supplier___s_suppkey + '+++' + supplier___s_nationkey + '+++' + supplier___s_nationkey, {
         supplier___s_suppkey: supplier___s_suppkey,
         supplier___s_nationkey: supplier___s_nationkey
     });
 }
-pppr_map = lf.structs.map.create();
-ppprl_map = lf.structs.map.create();
-ppprll_map = lf.structs.map.create();
-ppprlll_map = lf.structs.map.create();
-ppprllllp_table = this.store.getTables().get('region');
-ppprllllp_col_r_name = ppprllllp_table.getColumns().get('r_name');
-ppprllllp_col_r_regionkey = ppprllllp_table.getColumns().get('r_regionkey');
-for (ppprllllp_i = 0; ppprllllp_i < ppprllllp_table.size(); ppprllllp_i++) {
-    region___r_name = ppprllllp_col_r_name[ppprllllp_i];
-    region___r_regionkey = ppprllllp_col_r_regionkey.get(ppprllllp_i);
+ppppr_map = lf.structs.map.create();
+pppprl_map = lf.structs.map.create();
+pppprll_map = lf.structs.map.create();
+pppprlll_map = lf.structs.map.create();
+pppprllllp_table = this.store.getTables().get('region');
+pppprllllp_col_r_name = pppprllllp_table.getColumns().get('r_name');
+pppprllllp_col_r_regionkey = pppprllllp_table.getColumns().get('r_regionkey');
+for (pppprllllp_i = 0; pppprllllp_i < pppprllllp_table.size(); pppprllllp_i++) {
+    region___r_name = pppprllllp_col_r_name[pppprllllp_i];
+    region___r_regionkey = pppprllllp_col_r_regionkey.get(pppprllllp_i);
     if (region___r_name === 'ASIA') {
-        ppprlll_map.set('' + region___r_regionkey, {
+        pppprlll_map.set('' + region___r_regionkey, {
             region___r_name: region___r_name,
             region___r_regionkey: region___r_regionkey
         });
     }
 }
-ppprlllr_table = this.store.getTables().get('nation');
-ppprlllr_col_n_name = ppprlllr_table.getColumns().get('n_name');
-ppprlllr_col_n_regionkey = ppprlllr_table.getColumns().get('n_regionkey');
-ppprlllr_col_n_nationkey = ppprlllr_table.getColumns().get('n_nationkey');
-for (ppprlllr_i = 0; ppprlllr_i < ppprlllr_table.size(); ppprlllr_i++) {
-    nation___n_name = ppprlllr_col_n_name[ppprlllr_i];
-    nation___n_regionkey = ppprlllr_col_n_regionkey.get(ppprlllr_i);
-    nation___n_nationkey = ppprlllr_col_n_nationkey.get(ppprlllr_i);
-    ppprlll_leftTuple = ppprlll_map.get('' + nation___n_regionkey);
-    if (ppprlll_leftTuple !== undefined) {
-        region___r_name = ppprlll_leftTuple.region___r_name;
-        region___r_regionkey = ppprlll_leftTuple.region___r_regionkey;
-        ppprll_map.set('' + nation___n_nationkey, {
+pppprlllr_table = this.store.getTables().get('nation');
+pppprlllr_col_n_name = pppprlllr_table.getColumns().get('n_name');
+pppprlllr_col_n_regionkey = pppprlllr_table.getColumns().get('n_regionkey');
+pppprlllr_col_n_nationkey = pppprlllr_table.getColumns().get('n_nationkey');
+for (pppprlllr_i = 0; pppprlllr_i < pppprlllr_table.size(); pppprlllr_i++) {
+    nation___n_name = pppprlllr_col_n_name[pppprlllr_i];
+    nation___n_regionkey = pppprlllr_col_n_regionkey.get(pppprlllr_i);
+    nation___n_nationkey = pppprlllr_col_n_nationkey.get(pppprlllr_i);
+    pppprlll_leftTuple = pppprlll_map.get('' + nation___n_regionkey);
+    if (pppprlll_leftTuple !== undefined) {
+        region___r_name = pppprlll_leftTuple.region___r_name;
+        region___r_regionkey = pppprlll_leftTuple.region___r_regionkey;
+        pppprll_map.set('' + nation___n_nationkey, {
             region___r_name: region___r_name,
             region___r_regionkey: region___r_regionkey,
             nation___n_name: nation___n_name,
@@ -83,20 +83,20 @@ for (ppprlllr_i = 0; ppprlllr_i < ppprlllr_table.size(); ppprlllr_i++) {
         });
     }
 }
-ppprllr_table = this.store.getTables().get('customer');
-ppprllr_col_c_nationkey = ppprllr_table.getColumns().get('c_nationkey');
-ppprllr_col_c_custkey = ppprllr_table.getColumns().get('c_custkey');
-for (ppprllr_i = 0; ppprllr_i < ppprllr_table.size(); ppprllr_i++) {
-    customer___c_nationkey = ppprllr_col_c_nationkey.get(ppprllr_i);
-    customer___c_custkey = ppprllr_col_c_custkey.get(ppprllr_i);
-    ppprll_leftTuple = ppprll_map.get('' + customer___c_nationkey);
-    if (ppprll_leftTuple !== undefined) {
-        region___r_name = ppprll_leftTuple.region___r_name;
-        region___r_regionkey = ppprll_leftTuple.region___r_regionkey;
-        nation___n_name = ppprll_leftTuple.nation___n_name;
-        nation___n_regionkey = ppprll_leftTuple.nation___n_regionkey;
-        nation___n_nationkey = ppprll_leftTuple.nation___n_nationkey;
-        ppprl_map.set('' + customer___c_custkey, {
+pppprllr_table = this.store.getTables().get('customer');
+pppprllr_col_c_nationkey = pppprllr_table.getColumns().get('c_nationkey');
+pppprllr_col_c_custkey = pppprllr_table.getColumns().get('c_custkey');
+for (pppprllr_i = 0; pppprllr_i < pppprllr_table.size(); pppprllr_i++) {
+    customer___c_nationkey = pppprllr_col_c_nationkey.get(pppprllr_i);
+    customer___c_custkey = pppprllr_col_c_custkey.get(pppprllr_i);
+    pppprll_leftTuple = pppprll_map.get('' + customer___c_nationkey);
+    if (pppprll_leftTuple !== undefined) {
+        region___r_name = pppprll_leftTuple.region___r_name;
+        region___r_regionkey = pppprll_leftTuple.region___r_regionkey;
+        nation___n_name = pppprll_leftTuple.nation___n_name;
+        nation___n_regionkey = pppprll_leftTuple.nation___n_regionkey;
+        nation___n_nationkey = pppprll_leftTuple.nation___n_nationkey;
+        pppprl_map.set('' + customer___c_custkey, {
             region___r_name: region___r_name,
             region___r_regionkey: region___r_regionkey,
             nation___n_name: nation___n_name,
@@ -107,25 +107,25 @@ for (ppprllr_i = 0; ppprllr_i < ppprllr_table.size(); ppprllr_i++) {
         });
     }
 }
-ppprlrp_table = this.store.getTables().get('orders');
-ppprlrp_col_o_custkey = ppprlrp_table.getColumns().get('o_custkey');
-ppprlrp_col_o_orderkey = ppprlrp_table.getColumns().get('o_orderkey');
-ppprlrp_col_o_orderdate = ppprlrp_table.getColumns().get('o_orderdate');
-for (ppprlrp_i = 0; ppprlrp_i < ppprlrp_table.size(); ppprlrp_i++) {
-    orders___o_custkey = ppprlrp_col_o_custkey.get(ppprlrp_i);
-    orders___o_orderkey = ppprlrp_col_o_orderkey.get(ppprlrp_i);
-    orders___o_orderdate = ppprlrp_col_o_orderdate.get(ppprlrp_i);
+pppprlrp_table = this.store.getTables().get('orders');
+pppprlrp_col_o_custkey = pppprlrp_table.getColumns().get('o_custkey');
+pppprlrp_col_o_orderkey = pppprlrp_table.getColumns().get('o_orderkey');
+pppprlrp_col_o_orderdate = pppprlrp_table.getColumns().get('o_orderdate');
+for (pppprlrp_i = 0; pppprlrp_i < pppprlrp_table.size(); pppprlrp_i++) {
+    orders___o_custkey = pppprlrp_col_o_custkey.get(pppprlrp_i);
+    orders___o_orderkey = pppprlrp_col_o_orderkey.get(pppprlrp_i);
+    orders___o_orderdate = pppprlrp_col_o_orderdate.get(pppprlrp_i);
     if (orders___o_orderdate >= 757382400000 && orders___o_orderdate < 788918400000) {
-        ppprl_leftTuple = ppprl_map.get('' + orders___o_custkey);
-        if (ppprl_leftTuple !== undefined) {
-            region___r_name = ppprl_leftTuple.region___r_name;
-            region___r_regionkey = ppprl_leftTuple.region___r_regionkey;
-            nation___n_name = ppprl_leftTuple.nation___n_name;
-            nation___n_regionkey = ppprl_leftTuple.nation___n_regionkey;
-            nation___n_nationkey = ppprl_leftTuple.nation___n_nationkey;
-            customer___c_nationkey = ppprl_leftTuple.customer___c_nationkey;
-            customer___c_custkey = ppprl_leftTuple.customer___c_custkey;
-            pppr_map.set('' + orders___o_orderkey, {
+        pppprl_leftTuple = pppprl_map.get('' + orders___o_custkey);
+        if (pppprl_leftTuple !== undefined) {
+            region___r_name = pppprl_leftTuple.region___r_name;
+            region___r_regionkey = pppprl_leftTuple.region___r_regionkey;
+            nation___n_name = pppprl_leftTuple.nation___n_name;
+            nation___n_regionkey = pppprl_leftTuple.nation___n_regionkey;
+            nation___n_nationkey = pppprl_leftTuple.nation___n_nationkey;
+            customer___c_nationkey = pppprl_leftTuple.customer___c_nationkey;
+            customer___c_custkey = pppprl_leftTuple.customer___c_custkey;
+            ppppr_map.set('' + orders___o_orderkey, {
                 region___r_name: region___r_name,
                 region___r_regionkey: region___r_regionkey,
                 nation___n_name: nation___n_name,
@@ -140,41 +140,42 @@ for (ppprlrp_i = 0; ppprlrp_i < ppprlrp_table.size(); ppprlrp_i++) {
         }
     }
 }
-ppprr_table = this.store.getTables().get('lineitem');
-ppprr_col_l_orderkey = ppprr_table.getColumns().get('l_orderkey');
-ppprr_col_l_extendedprice = ppprr_table.getColumns().get('l_extendedprice');
-ppprr_col_l_discount = ppprr_table.getColumns().get('l_discount');
-ppprr_col_l_suppkey = ppprr_table.getColumns().get('l_suppkey');
-for (ppprr_i = 0; ppprr_i < ppprr_table.size(); ppprr_i++) {
-    lineitem___l_orderkey = ppprr_col_l_orderkey.get(ppprr_i);
-    lineitem___l_extendedprice = ppprr_col_l_extendedprice.get(ppprr_i);
-    lineitem___l_discount = ppprr_col_l_discount.get(ppprr_i);
-    lineitem___l_suppkey = ppprr_col_l_suppkey.get(ppprr_i);
-    pppr_leftTuple = pppr_map.get('' + lineitem___l_orderkey);
-    if (pppr_leftTuple !== undefined) {
-        region___r_name = pppr_leftTuple.region___r_name;
-        region___r_regionkey = pppr_leftTuple.region___r_regionkey;
-        nation___n_name = pppr_leftTuple.nation___n_name;
-        nation___n_regionkey = pppr_leftTuple.nation___n_regionkey;
-        nation___n_nationkey = pppr_leftTuple.nation___n_nationkey;
-        customer___c_nationkey = pppr_leftTuple.customer___c_nationkey;
-        customer___c_custkey = pppr_leftTuple.customer___c_custkey;
-        orders___o_custkey = pppr_leftTuple.orders___o_custkey;
-        orders___o_orderkey = pppr_leftTuple.orders___o_orderkey;
-        orders___o_orderdate = pppr_leftTuple.orders___o_orderdate;
-        ppp_leftTuple = ppp_map.get('' + lineitem___l_suppkey + '+++' + customer___c_nationkey + '+++' + nation___n_nationkey);
-        if (ppp_leftTuple !== undefined) {
-            supplier___s_suppkey = ppp_leftTuple.supplier___s_suppkey;
-            supplier___s_nationkey = ppp_leftTuple.supplier___s_nationkey;
+pppprr_table = this.store.getTables().get('lineitem');
+pppprr_col_l_orderkey = pppprr_table.getColumns().get('l_orderkey');
+pppprr_col_l_extendedprice = pppprr_table.getColumns().get('l_extendedprice');
+pppprr_col_l_discount = pppprr_table.getColumns().get('l_discount');
+pppprr_col_l_suppkey = pppprr_table.getColumns().get('l_suppkey');
+for (pppprr_i = 0; pppprr_i < pppprr_table.size(); pppprr_i++) {
+    lineitem___l_orderkey = pppprr_col_l_orderkey.get(pppprr_i);
+    lineitem___l_extendedprice = pppprr_col_l_extendedprice.get(pppprr_i);
+    lineitem___l_discount = pppprr_col_l_discount.get(pppprr_i);
+    lineitem___l_suppkey = pppprr_col_l_suppkey.get(pppprr_i);
+    ppppr_leftTuple = ppppr_map.get('' + lineitem___l_orderkey);
+    if (ppppr_leftTuple !== undefined) {
+        region___r_name = ppppr_leftTuple.region___r_name;
+        region___r_regionkey = ppppr_leftTuple.region___r_regionkey;
+        nation___n_name = ppppr_leftTuple.nation___n_name;
+        nation___n_regionkey = ppppr_leftTuple.nation___n_regionkey;
+        nation___n_nationkey = ppppr_leftTuple.nation___n_nationkey;
+        customer___c_nationkey = ppppr_leftTuple.customer___c_nationkey;
+        customer___c_custkey = ppppr_leftTuple.customer___c_custkey;
+        orders___o_custkey = ppppr_leftTuple.orders___o_custkey;
+        orders___o_orderkey = ppppr_leftTuple.orders___o_orderkey;
+        orders___o_orderdate = ppppr_leftTuple.orders___o_orderdate;
+        pppp_leftTuple = pppp_map.get('' + lineitem___l_suppkey + '+++' + customer___c_nationkey + '+++' + nation___n_nationkey);
+        if (pppp_leftTuple !== undefined) {
+            supplier___s_suppkey = pppp_leftTuple.supplier___s_suppkey;
+            supplier___s_nationkey = pppp_leftTuple.supplier___s_nationkey;
+            revenue_calc = lineitem___l_extendedprice * (1 - lineitem___l_discount);
             pp_key = '' + nation___n_name;
             if (!pp_map.get(pp_key)) {
                 pp_map.set(pp_key, {});
             }
             pp_group = pp_map.get(pp_key);
             if (pp_group.revenue === undefined) {
-                pp_group.revenue = lineitem___l_extendedprice * (1 - lineitem___l_discount);
+                pp_group.revenue = revenue_calc;
             } else {
-                pp_group.revenue = pp_group.revenue + lineitem___l_extendedprice * (1 - lineitem___l_discount);
+                pp_group.revenue = pp_group.revenue + revenue_calc;
             }
         }
     }

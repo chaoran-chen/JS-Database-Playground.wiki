@@ -13,30 +13,31 @@ where
         and l_quantity < 24
 ```
 
-### Generated Code by [f680b4b](../commit/f680b4b279c1709051ef7cc1b878dcbc7083f85b)
+### Generated Code by [17d31d1](../commit/f680b4b279c1709051ef7cc1b878dcbc7083f85b)
 ``` JavaScript
-var ppp_table, ppp_i, ppp_col_l_extendedprice, lineitem___l_extendedprice, ppp_col_l_discount, lineitem___l_discount, ppp_col_l_shipdate, lineitem___l_shipdate, ppp_col_l_quantity, lineitem___l_quantity, p_map, p_key, p_group, p_i, p_values, p_iter, p_tuple, p_tupleKey, p_tupleValue, revenue, value;
+var pppp_table, pppp_i, pppp_col_l_extendedprice, lineitem___l_extendedprice, pppp_col_l_discount, lineitem___l_discount, pppp_col_l_shipdate, lineitem___l_shipdate, pppp_col_l_quantity, lineitem___l_quantity, revenue_calc, p_map, p_key, p_group, p_i, p_values, p_iter, p_tuple, p_tupleKey, p_tupleValue, revenue, value;
 p_map = lf.structs.map.create();
-ppp_table = this.store.getTables().get('lineitem');
-ppp_col_l_extendedprice = ppp_table.getColumns().get('l_extendedprice');
-ppp_col_l_discount = ppp_table.getColumns().get('l_discount');
-ppp_col_l_shipdate = ppp_table.getColumns().get('l_shipdate');
-ppp_col_l_quantity = ppp_table.getColumns().get('l_quantity');
-for (ppp_i = 0; ppp_i < ppp_table.size(); ppp_i++) {
-    lineitem___l_extendedprice = ppp_col_l_extendedprice.get(ppp_i);
-    lineitem___l_discount = ppp_col_l_discount.get(ppp_i);
-    lineitem___l_shipdate = ppp_col_l_shipdate.get(ppp_i);
-    lineitem___l_quantity = ppp_col_l_quantity.get(ppp_i);
+pppp_table = this.store.getTables().get('lineitem');
+pppp_col_l_extendedprice = pppp_table.getColumns().get('l_extendedprice');
+pppp_col_l_discount = pppp_table.getColumns().get('l_discount');
+pppp_col_l_shipdate = pppp_table.getColumns().get('l_shipdate');
+pppp_col_l_quantity = pppp_table.getColumns().get('l_quantity');
+for (pppp_i = 0; pppp_i < pppp_table.size(); pppp_i++) {
+    lineitem___l_extendedprice = pppp_col_l_extendedprice.get(pppp_i);
+    lineitem___l_discount = pppp_col_l_discount.get(pppp_i);
+    lineitem___l_shipdate = pppp_col_l_shipdate.get(pppp_i);
+    lineitem___l_quantity = pppp_col_l_quantity.get(pppp_i);
     if (lineitem___l_shipdate >= 757382400000 && lineitem___l_shipdate < 788918400000 && lineitem___l_discount >= 0.05 && lineitem___l_discount <= 0.07 && lineitem___l_quantity < 24) {
+        revenue_calc = lineitem___l_extendedprice * lineitem___l_discount;
         p_key = 'ONLY_GROUP';
         if (!p_map.get(p_key)) {
             p_map.set(p_key, {});
         }
         p_group = p_map.get(p_key);
         if (p_group.revenue === undefined) {
-            p_group.revenue = lineitem___l_extendedprice * lineitem___l_discount;
+            p_group.revenue = revenue_calc;
         } else {
-            p_group.revenue = p_group.revenue + lineitem___l_extendedprice * lineitem___l_discount;
+            p_group.revenue = p_group.revenue + revenue_calc;
         }
     }
 }

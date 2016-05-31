@@ -25,96 +25,83 @@ order by
 	l_linestatus
 ```
 
-### Generated Code by [f680b4b](../commit/f680b4b279c1709051ef7cc1b878dcbc7083f85b)
+### Generated Code by [17d31d1](../commit/f680b4b279c1709051ef7cc1b878dcbc7083f85b)
 ``` JavaScript
-var pppp_table, pppp_i, pppp_col_l_quantity, lineitem___l_quantity, pppp_col_l_extendedprice, var pppp_table, pppp_i, pppp_col_l_quantity, lineitem___l_quantity, pppp_col_l_extendedprice, lineitem___l_extendedprice, pppp_col_l_discount, lineitem___l_discount, pppp_col_l_tax, lineitem___l_tax, pppp_col_l_returnflag, lineitem___l_returnflag, pppp_col_l_linestatus, lineitem___l_linestatus, pppp_col_l_shipdate, lineitem___l_shipdate, pp_map, pp_key, pp_group, pp_i, pp_values, pp_iter, pp_tuple, pp_tupleKey, pp_tupleValue, sum_qty, sum_base_price, sum_disc_price, sum_charge, avg_qty, avg_price, avg_disc, count_order, p_tuples, p_i, value;
+var pppppp_table, pppppp_i, pppppp_col_l_quantity, lineitem___l_quantity, pppppp_col_l_extendedprice, lineitem___l_extendedprice, pppppp_col_l_discount, lineitem___l_discount, pppppp_col_l_tax, lineitem___l_tax, pppppp_col_l_returnflag, lineitem___l_returnflag, pppppp_col_l_linestatus, lineitem___l_linestatus, pppppp_col_l_shipdate, lineitem___l_shipdate, disc_price_calc, charge_calc, ppp_map, ppp_key, ppp_group, ppp_i, ppp_values, ppp_iter, ppp_tuple, ppp_tupleKey, ppp_tupleValue, sum_qty, sum_base_price, sum_disc_price, sum_charge, sum_disc, count_order, avg_qty, avg_price, avg_disc, p_tuples, p_i, value;
 p_tuples = [];
-pp_map = lf.structs.map.create();
-pppp_table = this.store.getTables().get('lineitem');
-pppp_col_l_quantity = pppp_table.getColumns().get('l_quantity');
-pppp_col_l_extendedprice = pppp_table.getColumns().get('l_extendedprice');
-pppp_col_l_discount = pppp_table.getColumns().get('l_discount');
-pppp_col_l_tax = pppp_table.getColumns().get('l_tax');
-pppp_col_l_returnflag = pppp_table.getColumns().get('l_returnflag');
-pppp_col_l_linestatus = pppp_table.getColumns().get('l_linestatus');
-pppp_col_l_shipdate = pppp_table.getColumns().get('l_shipdate');
-for (pppp_i = 0; pppp_i < pppp_table.size(); pppp_i++) {
-    lineitem___l_quantity = pppp_col_l_quantity.get(pppp_i);
-    lineitem___l_extendedprice = pppp_col_l_extendedprice.get(pppp_i);
-    lineitem___l_discount = pppp_col_l_discount.get(pppp_i);
-    lineitem___l_tax = pppp_col_l_tax.get(pppp_i);
-    lineitem___l_returnflag = pppp_col_l_returnflag[pppp_i];
-    lineitem___l_linestatus = pppp_col_l_linestatus[pppp_i];
-    lineitem___l_shipdate = pppp_col_l_shipdate.get(pppp_i);
+ppp_map = lf.structs.map.create();
+pppppp_table = this.store.getTables().get('lineitem');
+pppppp_col_l_quantity = pppppp_table.getColumns().get('l_quantity');
+pppppp_col_l_extendedprice = pppppp_table.getColumns().get('l_extendedprice');
+pppppp_col_l_discount = pppppp_table.getColumns().get('l_discount');
+pppppp_col_l_tax = pppppp_table.getColumns().get('l_tax');
+pppppp_col_l_returnflag = pppppp_table.getColumns().get('l_returnflag');
+pppppp_col_l_linestatus = pppppp_table.getColumns().get('l_linestatus');
+pppppp_col_l_shipdate = pppppp_table.getColumns().get('l_shipdate');
+for (pppppp_i = 0; pppppp_i < pppppp_table.size(); pppppp_i++) {
+    lineitem___l_quantity = pppppp_col_l_quantity.get(pppppp_i);
+    lineitem___l_extendedprice = pppppp_col_l_extendedprice.get(pppppp_i);
+    lineitem___l_discount = pppppp_col_l_discount.get(pppppp_i);
+    lineitem___l_tax = pppppp_col_l_tax.get(pppppp_i);
+    lineitem___l_returnflag = pppppp_col_l_returnflag[pppppp_i];
+    lineitem___l_linestatus = pppppp_col_l_linestatus[pppppp_i];
+    lineitem___l_shipdate = pppppp_col_l_shipdate.get(pppppp_i);
     if (lineitem___l_shipdate < 912470400000) {
-        pp_key = '' + lineitem___l_returnflag + '+++' + lineitem___l_linestatus;
-        if (!pp_map.get(pp_key)) {
-            pp_map.set(pp_key, {});
+        disc_price_calc = lineitem___l_extendedprice * (1 - lineitem___l_discount);
+        charge_calc = lineitem___l_extendedprice * (1 - lineitem___l_discount) * (1 + lineitem___l_tax);
+        ppp_key = '' + lineitem___l_returnflag + '+++' + lineitem___l_linestatus;
+        if (!ppp_map.get(ppp_key)) {
+            ppp_map.set(ppp_key, {});
         }
-        pp_group = pp_map.get(pp_key);
-        if (pp_group.sum_qty === undefined) {
-            pp_group.sum_qty = lineitem___l_quantity;
+        ppp_group = ppp_map.get(ppp_key);
+        if (ppp_group.sum_qty === undefined) {
+            ppp_group.sum_qty = lineitem___l_quantity;
         } else {
-            pp_group.sum_qty = pp_group.sum_qty + lineitem___l_quantity;
+            ppp_group.sum_qty = ppp_group.sum_qty + lineitem___l_quantity;
         }
-        if (pp_group.sum_base_price === undefined) {
-            pp_group.sum_base_price = lineitem___l_extendedprice;
+        if (ppp_group.sum_base_price === undefined) {
+            ppp_group.sum_base_price = lineitem___l_extendedprice;
         } else {
-            pp_group.sum_base_price = pp_group.sum_base_price + lineitem___l_extendedprice;
+            ppp_group.sum_base_price = ppp_group.sum_base_price + lineitem___l_extendedprice;
         }
-        if (pp_group.sum_disc_price === undefined) {
-            pp_group.sum_disc_price = lineitem___l_extendedprice * (1 - lineitem___l_discount);
+        if (ppp_group.sum_disc_price === undefined) {
+            ppp_group.sum_disc_price = disc_price_calc;
         } else {
-            pp_group.sum_disc_price = pp_group.sum_disc_price + lineitem___l_extendedprice * (1 - lineitem___l_discount);
+            ppp_group.sum_disc_price = ppp_group.sum_disc_price + disc_price_calc;
         }
-        if (pp_group.sum_charge === undefined) {
-            pp_group.sum_charge = lineitem___l_extendedprice * (1 - lineitem___l_discount) * (1 + lineitem___l_tax);
+        if (ppp_group.sum_charge === undefined) {
+            ppp_group.sum_charge = charge_calc;
         } else {
-            pp_group.sum_charge = pp_group.sum_charge + lineitem___l_extendedprice * (1 - lineitem___l_discount) * (1 + lineitem___l_tax);
+            ppp_group.sum_charge = ppp_group.sum_charge + charge_calc;
         }
-        if (pp_group.avg_qty___sum === undefined) {
-            pp_group.avg_qty___sum = lineitem___l_quantity;
-            pp_group.avg_qty___count = 1;
+        if (ppp_group.sum_disc === undefined) {
+            ppp_group.sum_disc = lineitem___l_discount;
         } else {
-            pp_group.avg_qty___sum = pp_group.avg_qty___sum + lineitem___l_quantity;
-            pp_group.avg_qty___count = pp_group.avg_qty___count + 1;
+            ppp_group.sum_disc = ppp_group.sum_disc + lineitem___l_discount;
         }
-        if (pp_group.avg_price___sum === undefined) {
-            pp_group.avg_price___sum = lineitem___l_extendedprice;
-            pp_group.avg_price___count = 1;
+        if (ppp_group.count_order === undefined) {
+            ppp_group.count_order = 1;
         } else {
-            pp_group.avg_price___sum = pp_group.avg_price___sum + lineitem___l_extendedprice;
-            pp_group.avg_price___count = pp_group.avg_price___count + 1;
-        }
-        if (pp_group.avg_disc___sum === undefined) {
-            pp_group.avg_disc___sum = lineitem___l_discount;
-            pp_group.avg_disc___count = 1;
-        } else {
-            pp_group.avg_disc___sum = pp_group.avg_disc___sum + lineitem___l_discount;
-            pp_group.avg_disc___count = pp_group.avg_disc___count + 1;
-        }
-        if (pp_group.count_order === undefined) {
-            pp_group.count_order = 1;
-        } else {
-            pp_group.count_order = pp_group.count_order + 1;
+            ppp_group.count_order = ppp_group.count_order + 1;
         }
     }
 }
-pp_iter = pp_map.entries();
-while ((pp_tuple = pp_iter.next().value) !== undefined) {
-    pp_tupleKey = pp_tuple[0];
-    pp_tupleValue = pp_tuple[1];
-    pp_values = pp_tupleKey.split('+++');
-    lineitem___l_returnflag = pp_values[0];
-    lineitem___l_linestatus = pp_values[1];
-    sum_qty = pp_tupleValue.sum_qty;
-    sum_base_price = pp_tupleValue.sum_base_price;
-    sum_disc_price = pp_tupleValue.sum_disc_price;
-    sum_charge = pp_tupleValue.sum_charge;
-    avg_qty = pp_tupleValue.avg_qty___sum / pp_tupleValue.avg_qty___count;
-    avg_price = pp_tupleValue.avg_price___sum / pp_tupleValue.avg_price___count;
-    avg_disc = pp_tupleValue.avg_disc___sum / pp_tupleValue.avg_disc___count;
-    count_order = pp_tupleValue.count_order;
+ppp_iter = ppp_map.entries();
+while ((ppp_tuple = ppp_iter.next().value) !== undefined) {
+    ppp_tupleKey = ppp_tuple[0];
+    ppp_tupleValue = ppp_tuple[1];
+    ppp_values = ppp_tupleKey.split('+++');
+    lineitem___l_returnflag = ppp_values[0];
+    lineitem___l_linestatus = ppp_values[1];
+    sum_qty = ppp_tupleValue.sum_qty;
+    sum_base_price = ppp_tupleValue.sum_base_price;
+    sum_disc_price = ppp_tupleValue.sum_disc_price;
+    sum_charge = ppp_tupleValue.sum_charge;
+    sum_disc = ppp_tupleValue.sum_disc;
+    count_order = ppp_tupleValue.count_order;
+    avg_qty = sum_qty / count_order;
+    avg_price = sum_base_price / count_order;
+    avg_disc = sum_disc / count_order;
     p_tuples.push({
         lineitem___l_returnflag: lineitem___l_returnflag,
         lineitem___l_linestatus: lineitem___l_linestatus,
@@ -122,10 +109,11 @@ while ((pp_tuple = pp_iter.next().value) !== undefined) {
         sum_base_price: sum_base_price,
         sum_disc_price: sum_disc_price,
         sum_charge: sum_charge,
+        sum_disc: sum_disc,
+        count_order: count_order,
         avg_qty: avg_qty,
         avg_price: avg_price,
-        avg_disc: avg_disc,
-        count_order: count_order
+        avg_disc: avg_disc
     });
 }
 p_tuples.sort(function (tuple1, tuple2) {
@@ -150,10 +138,11 @@ for (p_i = 0; p_i < p_tuples.length; p_i++) {
     sum_base_price = p_tuples[p_i].sum_base_price;
     sum_disc_price = p_tuples[p_i].sum_disc_price;
     sum_charge = p_tuples[p_i].sum_charge;
+    sum_disc = p_tuples[p_i].sum_disc;
+    count_order = p_tuples[p_i].count_order;
     avg_qty = p_tuples[p_i].avg_qty;
     avg_price = p_tuples[p_i].avg_price;
     avg_disc = p_tuples[p_i].avg_disc;
-    count_order = p_tuples[p_i].count_order;
     this.results.push({
         lineitem___l_returnflag: lineitem___l_returnflag,
         lineitem___l_linestatus: lineitem___l_linestatus,
@@ -161,10 +150,11 @@ for (p_i = 0; p_i < p_tuples.length; p_i++) {
         sum_base_price: sum_base_price,
         sum_disc_price: sum_disc_price,
         sum_charge: sum_charge,
+        sum_disc: sum_disc,
+        count_order: count_order,
         avg_qty: avg_qty,
         avg_price: avg_price,
-        avg_disc: avg_disc,
-        count_order: count_order
+        avg_disc: avg_disc
     });
 }
 ```
